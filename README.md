@@ -19,7 +19,7 @@ The project report is organized inside the `report` directory.
 
 Start here:
 
-[Project Report — Table of Contents](report/front-matter/04-content-table.md)
+[Project Report — Table of Contents](report/front-matter/04-table-of-contents.md)
 
 ## Repository
 
