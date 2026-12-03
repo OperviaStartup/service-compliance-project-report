@@ -577,6 +577,91 @@ Durante el Sprint se actualizaron los servicios de revisión, decisiones de cump
 
 *Figura 4.40. Actividad de contribuciones registrada en el repositorio de la aplicación Kotlin.*
 
+<a id="423-sprint-3"></a>
+
+### 4.2.3. Sprint 3 — Entrega integrada y seguimiento del operario
+
+#### 4.2.3.1. Sprint Planning 3
+
+El incremento integra el registro offline del operario con el seguimiento posterior al envío. Se revisaron la continuidad de la ejecución, la consulta de avisos y correctivas, y el acceso del supervisor a la evidencia. El corte de integración es el 3 de diciembre de 2026. El repositorio permite reconstruir cambios y validaciones. Las horas de planificación, la capacidad del equipo y la velocidad histórica quedan pendientes de respaldo documental.
+
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+La tabla registra responsabilidades observables en las ramas y PR. La asignación formal de roles del Sprint requiere la matriz LACX acordada por el equipo.
+
+| Aspecto | Responsabilidades verificables | Colaboración visible |
+|---|---|---|
+| Continuidad del operario | Ángel integró la cola local, fotos, impedimentos y envío. | Zayd verificó el recorrido con la rama de API y PostgreSQL local. |
+| API, avisos y despliegue | Jean integró el buzón de avisos, corrigió los flujos de PostgreSQL y configuró el Blueprint de Render. | Ángel incorporó la consulta paginada de correctivas. Mathias implementó la bandeja, la atención y la captura de evidencia en Kotlin. |
+| Supervisión | Augusto incorporó las tarjetas operativas de Flutter, con vencimiento de Lima y acceso a la evidencia enviada. | Se contrastaron Actividades y Casos con el contrato operativo y sus pruebas. Carlos documentó el flujo de impedimentos con datos de muestra en una rama anterior. |
+| Documentación y entrega | Ángel documentó el Sprint 2 y actualizó la portada. | Zayd consolidó evidencias, revisión de PR y versionado de la línea base de entrega. |
+
+#### 4.2.3.3. Sprint Backlog 3
+
+| Referencia | Tarea de ingeniería | Criterio de revisión | Evidencia |
+|---|---|---|---|
+| US-08 / TS-02 | Conservar y sincronizar el avance iniciado sin red | Cerrar y reabrir con la cola intacta. Restaurar la red y confirmar un solo envío con sus datos. | [API #30](https://github.com/OperviaStartup/serviceComplianceAPI/pull/30), [Kotlin #5](https://github.com/OperviaStartup/service-compliance-kotlin/pull/5) |
+| BE-US-23 | Consultar avisos del operario y registrar su lectura | La bandeja lista únicamente registros del destinatario y conserva su estado. | [API #29](https://github.com/OperviaStartup/serviceComplianceAPI/pull/29), [Kotlin #6](https://github.com/OperviaStartup/service-compliance-kotlin/pull/6) |
+| BE-US-21 | Consultar y atender acciones correctivas asignadas | Consultar correctivas aunque todavía carezcan de aviso. Registrar la atención y asociar fotografías. | [API #34](https://github.com/OperviaStartup/serviceComplianceAPI/pull/34), [Kotlin #6](https://github.com/OperviaStartup/service-compliance-kotlin/pull/6) |
+| BE-US-09 / BE-US-10 | Abrir evidencia desde la tarjeta de supervisión | Mostrar sede, estado y vencimiento. Abrir revisión cuando el envío esté confirmado. | [Flutter #10](https://github.com/OperviaStartup/service-compliance-flutter/pull/10) |
+| Despliegue | Configurar la infraestructura de la API | Blueprint versionado, migraciones de esquema y comprobación pública de salud y OpenAPI. | [API #32](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32). La comprobación pública todavía depende del entorno alojado. |
+
+#### 4.2.3.4. Development Evidence for Sprint Review
+
+| Repositorio | Commit | Cambio |
+|---|---|---|
+| API | [`1847a6c`](https://github.com/OperviaStartup/serviceComplianceAPI/commit/1847a6c) | Sincronización de fotos de requisitos legacy y metadatos de evidencia. |
+| API | [`bf08e77`](https://github.com/OperviaStartup/serviceComplianceAPI/commit/bf08e77) | Conversión de fechas de la bandeja para PostgreSQL. |
+| API | [`885e1fd`](https://github.com/OperviaStartup/serviceComplianceAPI/commit/885e1fd) | Blueprint de Render para la API y PostgreSQL. |
+| API | [`c109879`](https://github.com/OperviaStartup/serviceComplianceAPI/commit/c109879) | Listado autenticado y paginado de correctivas asignadas. |
+| Kotlin | [`a32eced`](https://github.com/OperviaStartup/service-compliance-kotlin/commit/a32eced) | Persistencia local y sincronización del operario. |
+| Kotlin | [`a92922c`](https://github.com/OperviaStartup/service-compliance-kotlin/commit/a92922c) | Bandeja de avisos y envío de atención correctiva con foto. |
+| Kotlin | [`e09f297`](https://github.com/OperviaStartup/service-compliance-kotlin/commit/e09f297) | Documentación de la rama que integra seguimiento y atención correctiva. |
+| Flutter | [`6333254`](https://github.com/OperviaStartup/service-compliance-flutter/commit/6333254) | Tarjeta de obligación compartida entre Actividades y Casos. |
+| Project Report | [`ab29189`](https://github.com/OperviaStartup/service-compliance-project-report/commit/ab29189) | Portada final y documentación del incremento anterior. |
+
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+- **API.** El PR #34 aprobó 22 checks publicados en GitHub, incluidos los flujos con PostgreSQL. Los tests de la nueva consulta cubren visibilidad, paginación y restricciones de alcance.
+- **Kotlin offline.** La revisión de `a32eced` compiló el APK y ejecutó 177 pruebas unitarias. El emulador se usó con la API `1847a6c` y PostgreSQL aislado para verificar conservación, recuperación y sincronización.
+- **Kotlin, integración.** El commit `e09f297` pasó 216 pruebas unitarias y lint. Se compiló el APK de depuración y el APK de instrumentación. La prueba instrumentada del flujo completo de correctivas sigue pendiente.
+- **Flutter.** `flutter analyze` terminó sin hallazgos y pasaron 31 pruebas locales en `6333254`. Los tests verifican la tarjeta, el estado pendiente de envío y el acceso a la revisión cuando corresponde.
+
+#### 4.2.3.6. Execution Evidence for Sprint Review
+
+La actividad de prueba se descargó en línea. En modo avión, el operario inició la ejecución, marcó un paso, tomó una foto, la vinculó a un impedimento y confirmó el envío. Tras detener y abrir la app, el dispositivo mostraba cinco operaciones pendientes. La consulta al backend todavía devolvía `404` para la ejecución.
+
+<img src="resources/13-chapter-04/tb2-envio-pendiente.png" alt="Envío guardado en Android después de reabrir sin conexión" width="280" />
+
+*Envío pendiente después de reabrir la aplicación sin red.*
+
+Al restablecer la red, la primera consulta de comprobación encontró el envío en el servidor 33 segundos después. No se pulsó el botón de sincronización. Se comprobó un registro histórico, un paso completo, el impedimento vinculado y una foto idéntica por SHA-256. El historial mostró «Completada» para el trabajo operativo y «Pendiente de revisión» para su evaluación.
+
+<img src="resources/13-chapter-04/tb2-historial-confirmado.png" alt="Historial Android con la ejecución sincronizada y pendiente de revisión" width="280" />
+
+*Registro confirmado por el servidor en el historial del operario.*
+
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+| Método y ruta | Propósito | Contrato |
+|---|---|---|
+| `GET /api/v1/obligations/{id}` | Descargar pasos y requisitos antes de perder la conexión. | Devuelve los requisitos fotográficos y los requisitos configurados. |
+| `POST /api/v1/sync/batches` | Reconciliar operaciones del operario con sus fotografías. | Multipart con manifiesto de operaciones, UUID y resultado por elemento. |
+| `GET /api/v1/executions` | Consultar el historial personal y su evaluación. | Filtra por cuenta y alcance. Devuelve el resultado operativo y la decisión por separado. |
+| `GET /api/v1/corrective-actions` | Listar correctivas asignadas al operario. | Identidad y sede autenticadas, paginación por cursor. |
+| `POST /api/v1/corrective-actions/{id}/attention-submissions` | Registrar la atención y sus fotografías. | Multipart, versión esperada e idempotencia. |
+| `GET /api/v1/operational-obligations` | Listar obligaciones para supervisión. | Incluye `reviewReady` para habilitar revisión de ejecuciones enviadas. |
+
+Los contratos pueden revisarse en el [código de la API](https://github.com/OperviaStartup/serviceComplianceAPI) y en la documentación OpenAPI generada por el backend local.
+
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+La [landing](https://operviastartup.github.io/service-compliance-landingpage/) usa GitHub Pages. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define Docker, PostgreSQL y health check. Desde el equipo de verificación la URL pública de salud agotó la espera. La evidencia operativa de este Sprint se obtuvo con API y PostgreSQL locales y un emulador Android. La distribución externa y la validación iOS siguen sujetas a verificación independiente.
+
+#### 4.2.3.9. Team Collaboration Insights during Sprint
+
+Las aportaciones del corte se pueden contrastar en los PR y las ramas de [backend](https://github.com/OperviaStartup/serviceComplianceAPI/pulls?q=is%3Apr+is%3Amerged), [Kotlin](https://github.com/OperviaStartup/service-compliance-kotlin/pulls?q=is%3Apr+is%3Amerged), [Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pulls?q=is%3Apr+is%3Amerged) y [Project Report](https://github.com/OperviaStartup/service-compliance-project-report/pulls?q=is%3Apr+is%3Amerged). El historial permite atribuir el código y las revisiones publicadas. Las actividades de Figma, sesiones y coordinación requieren sus propias evidencias cuando no están registradas en GitHub.
+
 <a id="43-validation-interviews"></a>
 ## 4.3. Validation Interviews
 
@@ -602,7 +687,7 @@ La evaluación debe observar un happy path y al menos una alternativa significat
 <a id="432-registro-de-entrevistas"></a>
 ### 4.3.2. Registro de entrevistas
 
-El registro de validación organiza las tareas de los participantes, las observaciones de uso y los hallazgos vinculados a cada recorrido evaluado.
+El registro de validación organiza las tareas de los participantes, las observaciones de uso y los hallazgos vinculados a cada recorrido evaluado. Al corte siguen pendientes de documentación los registros y videos de las sesiones de validación. Las entrevistas de descubrimiento permanecen en el Capítulo II y la prueba técnica del emulador en el Sprint 3.
 
 <a id="433-evaluaciones-segun-heuristicas"></a>
 ### 4.3.3. Evaluaciones según heurísticas
@@ -619,9 +704,6 @@ La evaluación toma como objeto pantallas y recorridos específicos del prototip
 | Integridad de información | Los mockups de reportes de supervisor mantienen totales y barras inconsistentes | Reporte difícil de interpretar | Usar mismo conjunto de datos para KPI, leyenda y gráfico |
 | Correspondencia estado a realidad | La confirmación de Exception incluye «Turno protegido», y ciertos previews sugieren validación automática de nitidez o protocolo | Se prometen decisiones no definidas ni implementadas | Confirmar solo registro del impedimento; no asumir evaluación automática |
 | Visibilidad del estado | Se dispone de variantes de envío online y registro local offline del operario | Riesgo de confundir «actividad completada» con dato sincronizado y conforme | Diferenciar guardado local, envío confirmado y Compliance Result |
-| Diseño inclusivo | Capturas disponibles no demuestran escala de texto ni foco accesible | Dificultades de lectura o interacción | Evaluar contraste, lector de pantalla y tamaño dinámico | No evaluado en dispositivo |
+| Diseño inclusivo | Las capturas disponibles no muestran escala de texto ni foco accesible | Dificultades de lectura o interacción | Evaluar en dispositivo el contraste, lector de pantalla y tamaño dinámico |
 
 Estas observaciones proceden de una auditoría de diseño, no de puntuaciones atribuidas a personas entrevistadas. La evaluación heurística formal requiere registrar tarea, heurística, gravedad, recomendación, evaluador y evidencia; las puntuaciones solo deben consignarse cuando exista una revisión aplicada en el formato oficial.
-
-
-El capítulo distingue el incremento inicial de API y Landing Page de las capacidades posteriores de revisión, decisión, seguimiento y continuidad offline. La sección de Sprint 2 incorpora una aplicación Kotlin del operario y servicios de supervisión demostrables mediante Swagger. Su documentación todavía debe completarse con los datos históricos y las evidencias de ejecución, pruebas y despliegue del periodo; las entrevistas de validación requieren su registro independiente.
