@@ -623,6 +623,7 @@ La tabla registra responsabilidades observables en las ramas y PR. La asignació
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 - **API.** El PR #34 aprobó 22 checks publicados en GitHub, incluidos los flujos con PostgreSQL. Los tests de la nueva consulta cubren visibilidad, paginación y restricciones de alcance.
+- **API, release v0.2.0.** El JAR aplicó 29 migraciones sobre PostgreSQL vacío y pasó 33 comprobaciones HTTP con cuentas sintéticas. La prueba cubrió autenticación, ejecución, historial, revisión y atención correctiva con evidencia. El [workflow de `main`](https://github.com/OperviaStartup/serviceComplianceAPI/actions/runs/47117728087) aprobó al reintentar el job que recibió HTTP 429 de Maven Central antes de iniciar sus tests.
 - **Kotlin offline.** La revisión de `a32eced` compiló el APK y ejecutó 177 pruebas unitarias. El emulador se usó con la API `1847a6c` y PostgreSQL aislado para verificar conservación, recuperación y sincronización.
 - **Kotlin, integración.** El commit `e09f297` pasó 216 pruebas unitarias y lint. Se compiló el APK de depuración y el APK de instrumentación. La prueba instrumentada del flujo completo de correctivas sigue pendiente.
 - **Flutter.** `flutter analyze` terminó sin hallazgos y pasaron 31 pruebas locales en `6333254`. Los tests verifican la tarjeta, el estado pendiente de envío y el acceso a la revisión cuando corresponde.
@@ -641,6 +642,16 @@ Al restablecer la red, la primera consulta de comprobación encontró el envío 
 
 *Registro confirmado por el servidor en el historial del operario.*
 
+El recorrido de supervisión se comprobó en Flutter v0.2.0 con la API v0.2.0 local. La cuenta sintética consultó una obligación enviada en Actividades y abrió la revisión de su ejecución. El detalle mostró la excepción y la decisión vigente. El visor abrió la imagen de prueba devuelta por el servidor.
+
+<img src="resources/13-chapter-04/tb2-flutter-obligacion.png" alt="Flutter mostrando una obligación enviada y el acceso a revisión" width="255" />
+
+*Obligación de prueba consultada desde el módulo de supervisión.*
+
+<img src="resources/13-chapter-04/tb2-flutter-fotografia.png" alt="Flutter mostrando la fotografía de prueba abierta en la revisión" width="255" />
+
+*Fotografía de prueba recuperada por Flutter desde la API local.*
+
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 | Método y ruta | Propósito | Contrato |
@@ -656,7 +667,9 @@ Los contratos pueden revisarse en el [código de la API](https://github.com/Oper
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-La [landing](https://operviastartup.github.io/service-compliance-landingpage/) respondió HTTP 200. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define Docker, PostgreSQL y health check. Tras un timeout inicial, el [control público de salud](https://service-compliance-api.onrender.com/health) respondió HTTP 200 con estado `UP`. La documentación se sirve en `/api-docs`. La ruta por defecto `/v3/api-docs` respondió HTTP 401. La diferencia de contratos impide identificar el servicio comprobado como la release v0.2.0. La prueba operativa del Sprint se obtuvo con API y PostgreSQL locales y un emulador Android. La distribución externa y la validación iOS siguen sujetas a verificación independiente.
+La [landing](https://operviastartup.github.io/service-compliance-landingpage/) respondió HTTP 200. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define Docker, PostgreSQL y health check. El [control público de salud](https://service-compliance-api.onrender.com/health) respondió HTTP 200 con estado `UP`. La documentación se sirve en `/api-docs`. La ruta por defecto `/v3/api-docs` respondió HTTP 401. Al corte, la diferencia entre las 54 rutas públicas y las 55 del JAR local seguía impidiendo confirmar que la release v0.2.0 estuviera activa.
+
+Los APK de [Kotlin](https://github.com/OperviaStartup/service-compliance-kotlin/releases/tag/v0.2.0) y [Flutter](https://github.com/OperviaStartup/service-compliance-flutter/releases/tag/v0.2.0) se distribuyen para pruebas mediante GitHub Releases. Ambos abrieron el inicio de sesión en una instalación limpia en Android. Las pruebas autenticadas usaron PostgreSQL y la API locales. La validación en iOS y las sesiones con usuarios quedan pendientes.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
