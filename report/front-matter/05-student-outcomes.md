@@ -6,6 +6,8 @@ El curso contribuye al cumplimiento del Student Outcome ABET:
 
 **ABET - EAC - Student Outcome 7**
 
+En TB2, el equipo aplicó persistencia local, reintentos y pruebas con red intermitente para conservar el trabajo de campo. La evidencia del [Sprint 3](../13-chapter-04.md#423-sprint-3) permite contrastar lo aprendido con una ejecución reproducible, una revisión de contratos y resultados de pruebas. La validación con usuarios y la distribución pública se registraron como áreas de aprendizaje pendientes.
+
 **Criterio:** *La capacidad de adquirir y aplicar nuevos conocimientos según sea necesario, utilizando estrategias de aprendizaje apropiadas.*
 
 En el siguiente cuadro se describen las acciones realizadas y los enunciados de conclusiones por parte del grupo, correspondientes a TB1 y TP, que permiten sustentar el logro del ABET – EAC - Student Outcome 7.

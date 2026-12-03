@@ -13,3 +13,5 @@
 | 1.2 | 08/10/2026 | Equipo Opervia | Ajustes de entrevistas de validación, recursos visuales y precisión de la implementación documentada. |
 | 1.3 | 09/10/2026 | Equipo Opervia | Revisión final de consistencia editorial, trazabilidad visual de la Landing Page, capítulos de solución y colaboración del equipo. |
 | 1.4 | 09/10/2026 | Equipo Opervia | Consolidación final de TB1, actualización del historial de colaboración y emisión del Participant Performance Report. |
+| 1.5 | 02/12/2026 | Flores Eusebio, Angel Thyago | Documentación del Sprint 2 y actualización de la portada para TB2. |
+| 2.0 | 03/12/2026 | Equipo Opervia | Consolidación de TB2 con Sprint 3, evidencia offline, línea base de integración, conclusiones y anexos. |
