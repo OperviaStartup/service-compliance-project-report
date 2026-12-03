@@ -35,3 +35,15 @@ En las aplicaciones, la opción «Activar cuenta con invitación» permite pegar
 En el backend local se activaron dos invitaciones sintéticas y se comprobó el acceso con los perfiles de operario y supervisor. Kotlin pasó compilación debug y release, lint y 216 pruebas unitarias. Flutter pasó análisis estático y 32 pruebas, incluida la comprobación de que el formulario espera la confirmación de lectura. Flutter también muestra la hora de Lima tanto en la tarjeta operativa como en el detalle de revisión.
 
 La [documentación pública de la API](https://service-compliance-api.onrender.com/api-docs) incluye la ruta de activación. La prueba autenticada de las invitaciones corresponde al entorno local.
+
+<h2 id="anexo-d-reporte-cumplimiento" style="break-before: page;">Anexo D. Reporte de cumplimiento</h2>
+
+En Flutter, el supervisor abre **Reportes**, selecciona un periodo y puede filtrar por servicio. La API limita la consulta a la empresa y sede de la sesión. El periodo usa fechas inclusivas de Lima.
+
+| Criterio de US-15 | Comprobación |
+|---|---|
+| Consolidar obligaciones, resultados, excepciones, incumplimientos y correctivas | Las pruebas del backend verificaron el total de obligaciones, las excepciones, el resultado vigente tras reevaluar y el vencimiento de correctivas. Dos correctivas de un caso se cuentan por separado y el resultado se cuenta una sola vez. |
+| Mostrar los casos sin evaluación como pendientes | La API distingue los envíos pendientes de evaluación de las obligaciones sin envío. La prueba del área de supervisión verifica la categoría en Flutter y que el filtro envía el identificador elegido. |
+| Acotar el reporte a sede, servicio y periodo | Las pruebas verificaron el límite diario de Lima, el filtro por servicio y el rechazo para otra sede o una cuenta de operario. |
+
+El reporte usa `GET /api/v1/operational-obligations/compliance-report`. Pasaron las 11 pruebas de integración de las suites de estado operativo y correctivas en PostgreSQL local. La suite de Flutter pasó 32 pruebas, incluida la del reporte con respuestas controladas. Falta verificar el recorrido autenticado de este reporte en el entorno público. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/37) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/15)

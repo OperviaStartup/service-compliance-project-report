@@ -17,3 +17,4 @@
 | 2.0 | 03/12/2026 | Equipo Opervia | Consolidación de TB2 con Sprint 3, evidencia offline, línea base de integración, conclusiones y anexos. |
 | 2.1 | 03/12/2026 | Equipo Opervia | Verificación de la release en PostgreSQL, recorrido de supervisión en Flutter y distribución de los APK beta. |
 | 2.2 | 03/12/2026 | Equipo Opervia | Términos del piloto, activación por invitación y verificación de cuentas locales de prueba. |
+| 2.3 | 03/12/2026 | Equipo Opervia | Reporte de cumplimiento US-15 con filtros de periodo y servicio y comprobaciones del alcance del supervisor. |
