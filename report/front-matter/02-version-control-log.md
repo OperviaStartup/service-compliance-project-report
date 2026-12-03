@@ -20,3 +20,4 @@
 | 2.3 | 03/12/2026 | Equipo Opervia | Reporte de cumplimiento US-15 con filtros de periodo y servicio y comprobaciones del alcance del supervisor. |
 | 2.4 | 03/12/2026 | Equipo Opervia | Gestión de correctivas desde Flutter y validación del ciclo de devolución, reenvío y cierre. |
 | 2.5 | 03/12/2026 | Equipo Opervia | Observaciones del cliente, reevaluación vinculada y consulta cronológica del historial completo en Flutter. |
+| 2.6 | 03/12/2026 | Equipo Opervia | Panel de usuarios, roles, sedes, invitaciones y cupos de la empresa prestadora. |
