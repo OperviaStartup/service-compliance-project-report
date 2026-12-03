@@ -59,3 +59,14 @@ El supervisor abre una ejecución evaluada desde **Casos** y entra en **Gestiona
 | Verificación con control de versión | El backend rechazó el cierre con una versión obsoleta y aceptó el cierre con la versión del nuevo envío. La consulta posterior conservó el mismo caso, la versión de la evaluación y su resultado no conforme. |
 
 La API pasó 46 comprobaciones HTTP en PostgreSQL local. Flutter pasó 33 pruebas, incluida la navegación hasta el caso, la asignación y el cierre con respuestas controladas. La verificación autenticada contra el backend público sigue pendiente. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/39) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/17)
+
+<h2 id="anexo-f-observaciones-historial" style="break-before: page;">Anexo F. Observaciones y trazabilidad del caso</h2>
+
+Desde la revisión de una ejecución evaluada, el supervisor registra las observaciones del cliente con su fecha de Lima, origen y descripción. Puede corregir la última revisión de una observación y reevaluar el caso desde la versión seleccionada. La atención correctiva, las observaciones y las decisiones aparecen en el historial cronológico del caso.
+
+| Historia | Verificación |
+|---|---|
+| US-13. Registrar una observación y conservar las decisiones | La API local registró una observación, conservó su revisión inicial al corregirla y la vinculó a una nueva decisión. Rechazó corregir una revisión anterior y volver a producir un resultado con la misma observación. |
+| US-14. Consultar el historial del caso | La prueba recorrió 14 eventos en cuatro páginas sin duplicados, con una sola fecha de corte. El historial conservó el resultado no conforme previo, la reevaluación y el cierre de la acción correctiva. Una cuenta de operario recibió HTTP 403. |
+
+Pasaron 15 comprobaciones HTTP sobre PostgreSQL local y 36 pruebas de Flutter. Las pruebas de Flutter verificaron la corrección de una observación, el envío de una reevaluación y la conservación de eventos al cargar otra página. La prueba autenticada contra el entorno público sigue pendiente. [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/19)

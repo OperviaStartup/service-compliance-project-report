@@ -86,3 +86,4 @@
 - [Anexo C. Ética, responsabilidad y activación](../15-anexos.md#anexo-c-etica-y-activacion)
 - [Anexo D. Reporte de cumplimiento](../15-anexos.md#anexo-d-reporte-cumplimiento)
 - [Anexo E. Gestión de acciones correctivas](../15-anexos.md#anexo-e-acciones-correctivas)
+- [Anexo F. Observaciones y trazabilidad del caso](../15-anexos.md#anexo-f-observaciones-historial)
