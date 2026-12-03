@@ -47,3 +47,15 @@ En Flutter, el supervisor abre **Reportes**, selecciona un periodo y puede filtr
 | Acotar el reporte a sede, servicio y periodo | Las pruebas verificaron el límite diario de Lima, el filtro por servicio y el rechazo para otra sede o una cuenta de operario. |
 
 El reporte usa `GET /api/v1/operational-obligations/compliance-report`. Pasaron las 11 pruebas de integración de las suites de estado operativo y correctivas en PostgreSQL local. La suite de Flutter pasó 32 pruebas, incluida la del reporte con respuestas controladas. Falta verificar el recorrido autenticado de este reporte en el entorno público. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/37) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/15)
+
+<h2 id="anexo-e-acciones-correctivas" style="break-before: page;">Anexo E. Gestión de acciones correctivas</h2>
+
+El supervisor abre una ejecución evaluada desde **Casos** y entra en **Gestionar correctivas**. Para un resultado no conforme, selecciona un operario activo de su sede, describe la acción y elige su fecha objetivo. El detalle muestra el estado, los envíos del operario y sus fotos. El supervisor registra un motivo al devolver la atención o al verificar el cierre.
+
+| Comprobación | Resultado |
+|---|---|
+| Alcance y asignación | La API autentica al supervisor, acota los operarios a su sede y exige un resultado vigente no conforme. Una cuenta de operario recibió HTTP 403 al consultar la gestión del caso. |
+| Atención y evidencia | La prueba local devolvió el primer envío, registró un segundo intento y descargó su fotografía autorizada. La huella del archivo coincidió con la de la imagen enviada. |
+| Verificación con control de versión | El backend rechazó el cierre con una versión obsoleta y aceptó el cierre con la versión del nuevo envío. La consulta posterior conservó el mismo caso, la versión de la evaluación y su resultado no conforme. |
+
+La API pasó 46 comprobaciones HTTP en PostgreSQL local. Flutter pasó 33 pruebas, incluida la navegación hasta el caso, la asignación y el cierre con respuestas controladas. La verificación autenticada contra el backend público sigue pendiente. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/39) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/17)
