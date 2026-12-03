@@ -652,11 +652,11 @@ Al restablecer la red, la primera consulta de comprobación encontró el envío 
 | `POST /api/v1/corrective-actions/{id}/attention-submissions` | Registrar la atención y sus fotografías. | Multipart, versión esperada e idempotencia. |
 | `GET /api/v1/operational-obligations` | Listar obligaciones para supervisión. | Incluye `reviewReady` para habilitar revisión de ejecuciones enviadas. |
 
-Los contratos pueden revisarse en el [código de la API](https://github.com/OperviaStartup/serviceComplianceAPI) y en la documentación OpenAPI generada por el backend local.
+Los contratos pueden revisarse en el [código de la API](https://github.com/OperviaStartup/serviceComplianceAPI) y en su documentación OpenAPI local. El [OpenAPI del despliegue](https://service-compliance-api.onrender.com/api-docs) respondió HTTP 200 con 54 rutas. El documento público incluye autenticación y sincronización, pero carece del listado `GET /api/v1/corrective-actions` incorporado en el PR #34.
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-La [landing](https://operviastartup.github.io/service-compliance-landingpage/) usa GitHub Pages. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define Docker, PostgreSQL y health check. Desde el equipo de verificación la URL pública de salud agotó la espera. La evidencia operativa de este Sprint se obtuvo con API y PostgreSQL locales y un emulador Android. La distribución externa y la validación iOS siguen sujetas a verificación independiente.
+La [landing](https://operviastartup.github.io/service-compliance-landingpage/) respondió HTTP 200. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define Docker, PostgreSQL y health check. Tras un timeout inicial, el [control público de salud](https://service-compliance-api.onrender.com/health) respondió HTTP 200 con estado `UP`. La documentación se sirve en `/api-docs`. La ruta por defecto `/v3/api-docs` respondió HTTP 401. La diferencia de contratos impide identificar el servicio comprobado como la release v0.2.0. La prueba operativa del Sprint se obtuvo con API y PostgreSQL locales y un emulador Android. La distribución externa y la validación iOS siguen sujetas a verificación independiente.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
