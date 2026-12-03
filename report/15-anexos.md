@@ -70,3 +70,15 @@ Desde la revisión de una ejecución evaluada, el supervisor registra las observ
 | US-14. Consultar el historial del caso | La prueba recorrió 14 eventos en cuatro páginas sin duplicados, con una sola fecha de corte. El historial conservó el resultado no conforme previo, la reevaluación y el cierre de la acción correctiva. Una cuenta de operario recibió HTTP 403. |
 
 Pasaron 15 comprobaciones HTTP sobre PostgreSQL local y 36 pruebas de Flutter. Las pruebas de Flutter verificaron la corrección de una observación, el envío de una reevaluación y la conservación de eventos al cargar otra página. La prueba autenticada contra el entorno público sigue pendiente. [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/19)
+
+<h2 id="anexo-g-administracion-usuarios" style="break-before: page;">Anexo G. Administración de usuarios y cupos</h2>
+
+En Flutter, la cuenta administradora abre un panel con cuentas activas, reservas vigentes y cupos disponibles. Desde allí invita por sede y rol, reenvía o cancela invitaciones y cambia el acceso o el estado de una cuenta. El alcance de la consulta se deriva de la empresa de la sesión.
+
+| Criterio de US-20 | Comprobación |
+|---|---|
+| Invitar con empresa, sede y rol | La API conservó el rol de operario y la sede seleccionada, dejó la invitación pendiente y reservó el último cupo. El panel descartó las cuentas y sedes de otra empresa. |
+| Informar que se agotaron los cupos | Una segunda invitación devolvió HTTP 409. La cantidad de cuentas activas se mantuvo y el panel mostró la restricción. Al cancelar la invitación pendiente, se liberó el cupo. |
+| Mantener el acceso según el rol y el estado | Un supervisor recibió HTTP 403 al abrir administración. Cambiar el rol y la sede revocó la sesión anterior. Suspender liberó un cupo y reactivar volvió a ocuparlo. |
+
+Pasaron 17 comprobaciones HTTP sobre PostgreSQL local, 24 pruebas de integración de identidad y 37 pruebas de Flutter. En la prueba local se registró el reenvío de una invitación sintética. Quedan por comprobar la entrega de correo mediante Resend y el recorrido en el entorno público. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/41) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/21)
