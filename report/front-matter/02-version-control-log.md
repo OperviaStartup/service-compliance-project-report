@@ -18,3 +18,4 @@
 | 2.1 | 03/12/2026 | Equipo Opervia | Verificación de la release en PostgreSQL, recorrido de supervisión en Flutter y distribución de los APK beta. |
 | 2.2 | 03/12/2026 | Equipo Opervia | Términos del piloto, activación por invitación y verificación de cuentas locales de prueba. |
 | 2.3 | 03/12/2026 | Equipo Opervia | Reporte de cumplimiento US-15 con filtros de periodo y servicio y comprobaciones del alcance del supervisor. |
+| 2.4 | 03/12/2026 | Equipo Opervia | Gestión de correctivas desde Flutter y validación del ciclo de devolución, reenvío y cierre. |
