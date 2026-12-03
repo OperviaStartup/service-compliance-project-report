@@ -19,3 +19,4 @@
 | 2.2 | 03/12/2026 | Equipo Opervia | Términos del piloto, activación por invitación y verificación de cuentas locales de prueba. |
 | 2.3 | 03/12/2026 | Equipo Opervia | Reporte de cumplimiento US-15 con filtros de periodo y servicio y comprobaciones del alcance del supervisor. |
 | 2.4 | 03/12/2026 | Equipo Opervia | Gestión de correctivas desde Flutter y validación del ciclo de devolución, reenvío y cierre. |
+| 2.5 | 03/12/2026 | Equipo Opervia | Observaciones del cliente, reevaluación vinculada y consulta cronológica del historial completo en Flutter. |
