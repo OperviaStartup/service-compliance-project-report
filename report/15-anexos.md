@@ -82,3 +82,16 @@ En Flutter, la cuenta administradora abre un panel con cuentas activas, reservas
 | Mantener el acceso según el rol y el estado | Un supervisor recibió HTTP 403 al abrir administración. Cambiar el rol y la sede revocó la sesión anterior. Suspender liberó un cupo y reactivar volvió a ocuparlo. |
 
 Pasaron 17 comprobaciones HTTP sobre PostgreSQL local, 24 pruebas de integración de identidad y 37 pruebas de Flutter. En la prueba local se registró el reenvío de una invitación sintética. Quedan por comprobar la entrega de correo mediante Resend y el recorrido en el entorno público. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/41) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/21)
+
+<h2 id="anexo-h-planificacion-asignaciones" style="break-before: page;">Anexo H. Planificación y asignación de obligaciones</h2>
+
+El administrador entra en **Planes de servicio** desde Flutter. Elige un servicio activo y una sede de su empresa, establece la vigencia inclusiva en Lima y agrega definiciones con horario, frecuencia, criterio de aceptación y reglas de evidencia. Al activar el plan puede generar las obligaciones de un periodo dentro de la vigencia. El supervisor entra en **Asignaciones** y escoge un operario activo de su sede. El sistema guarda el motivo, el responsable que efectuó el cambio y su fecha.
+
+| Historia | Comprobación con PostgreSQL local |
+|---|---|
+| US-01. Crear un borrador | El catálogo se limitó a la empresa de la sesión. Repetir una creación con la misma clave recuperó el borrador original. |
+| US-02. Definir las actividades y sus evidencias | Se editó el criterio de aceptación y se recuperó su valor persistido. Tras generar la obligación, el operario consultó la regla fotográfica de esa definición. |
+| US-03. Activar y enmendar un plan | La API rechazó activar sin definiciones y modificar directamente la versión activa. Registró la fecha de activación y creó una enmienda en borrador enlazada a su predecesora. La segunda generación del mismo rango para ese plan produjo cero obligaciones nuevas. |
+| US-25. Asignar y reasignar una obligación | El tablero descartó operadores de otra sede. La reasignación retiró la obligación del listado anterior y la mostró en la nueva cuenta. La API rechazó una versión desactualizada y bloqueó reasignar después del inicio. Se verificaron dos entradas de historial. |
+
+Pasaron 35 verificaciones HTTP con cuentas sintéticas, 32 pruebas dirigidas del backend y 37 pruebas de Flutter. Desde Flutter Web en Edge se guardó una definición de una enmienda y se reasignó una obligación contra la API local. Al corte, OpenAPI público respondía con 54 rutas y todavía faltaban las consultas de planificación y asignaciones. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/43) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/24)
