@@ -108,7 +108,7 @@ Integrantes
 </table>
 
 <p>
-Octubre 2026
+Diciembre 2026
 </p>
 
 </div>

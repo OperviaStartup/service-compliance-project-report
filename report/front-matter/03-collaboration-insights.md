@@ -29,3 +29,7 @@ La entrega integra tres repositorios de la organización OperviaStartup: el Proj
 | Integración documental | Control de versiones, navegación del informe, recursos, consistencia editorial y consolidación de entregables. |
 
 La colaboración se refleja en cambios incrementales y en la integración de material procedente de los diferentes frentes de trabajo. La responsabilidad de integrar, corregir y mantener la consistencia del Project Report está representada en el historial de `ZaydAyasta`, incluidos los merges y las correcciones transversales que conectan los capítulos y el front matter.
+
+### Colaboración durante el Sprint 3
+
+El trabajo con revisión cruzada abarcó cuatro repositorios. Los PR de [sincronización de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/30) y [Kotlin offline](https://github.com/OperviaStartup/service-compliance-kotlin/pull/5) permiten seguir el contrato desde la persistencia del servicio hasta la cola del dispositivo. Los PR de [acciones correctivas](https://github.com/OperviaStartup/serviceComplianceAPI/pull/34) y [seguimiento en Android](https://github.com/OperviaStartup/service-compliance-kotlin/pull/6) registran la siguiente integración. La [tarjeta operativa de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/10) y la [documentación del Sprint 2](https://github.com/OperviaStartup/service-compliance-project-report/pull/6) tienen sus propios registros de contribución. El Capítulo IV conserva las pruebas y capturas del corte.
