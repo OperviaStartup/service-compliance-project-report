@@ -22,3 +22,4 @@
 | 2.5 | 03/12/2026 | Equipo Opervia | Observaciones del cliente, reevaluación vinculada y consulta cronológica del historial completo en Flutter. |
 | 2.6 | 03/12/2026 | Equipo Opervia | Panel de usuarios, roles, sedes, invitaciones y cupos de la empresa prestadora. |
 | 2.7 | 03/12/2026 | Equipo Opervia | Planificación, definiciones de evidencia, activación, enmiendas y asignación de obligaciones. |
+| 2.8 | 03/12/2026 | Equipo Opervia | Verificación del arranque de los APK de entrega y comparación del contrato público con la API de referencia. |
