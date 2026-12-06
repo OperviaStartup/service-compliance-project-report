@@ -16,12 +16,7 @@
 
 ## Anexo B. Videos y exposición
 
-| Material | Evidencia requerida para TB2 | Estado del registro |
-|---|---|---|
-| Video App Validation | Sesiones con usuarios, captura, registro de hallazgos, duración y enlace autorizado de OneDrive. | Fuera de la entrega. El Capítulo IV contiene evidencias de pruebas técnicas. |
-| Video About-the-Product | Demostración y testimonios, captura, duración, OneDrive y enlace de YouTube para la landing. | Fuera de la entrega. |
-| Video About-the-Team | Retrospectiva, testimonios y marcas de tiempo, captura y enlaces de OneDrive y YouTube. | Fuera de la entrega. |
-| Video de exposición TB2 | Archivo MP4 y enlace privado, con un máximo de 15 minutos. | Fuera de la entrega. |
+Por decisión del equipo, la edición de TB2 comprende el informe, la presentación, el paquete de software y el registro de participación. Los videos App Validation, About-the-Product, About-the-Team y de exposición se excluyen de esta edición.
 
 <div style="page-break-before: always;"></div>
 <a id="anexo-c-etica-y-activacion"></a>
@@ -46,7 +41,7 @@ En Flutter, el supervisor abre **Reportes**, selecciona un periodo y puede filtr
 | Mostrar los casos sin evaluación como pendientes | La API distingue los envíos pendientes de evaluación de las obligaciones sin envío. La prueba del área de supervisión verifica la categoría en Flutter y que el filtro envía el identificador elegido. |
 | Acotar el reporte a sede, servicio y periodo | Las pruebas verificaron el límite diario de Lima, el filtro por servicio y el rechazo para otra sede o una cuenta de operario. |
 
-El reporte usa `GET /api/v1/operational-obligations/compliance-report`. Pasaron las 11 pruebas de integración de las suites de estado operativo y correctivas en PostgreSQL local. La suite de Flutter pasó 32 pruebas, incluida la del reporte con respuestas controladas. Falta verificar el recorrido autenticado de este reporte en el entorno público. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/37) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/15)
+El reporte usa `GET /api/v1/operational-obligations/compliance-report`. Pasaron las 11 pruebas de integración de las suites de estado operativo y correctivas en PostgreSQL local. La suite de Flutter pasó 32 pruebas, incluida la del reporte con respuestas controladas. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/37) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/15)
 
 <h2 id="anexo-e-acciones-correctivas" style="break-before: page;">Anexo E. Gestión de acciones correctivas</h2>
 
@@ -58,7 +53,7 @@ El supervisor abre una ejecución evaluada desde **Casos** y entra en **Gestiona
 | Atención y evidencia | La prueba local devolvió el primer envío, registró un segundo intento y descargó su fotografía autorizada. La huella del archivo coincidió con la de la imagen enviada. |
 | Verificación con control de versión | El backend rechazó el cierre con una versión obsoleta y aceptó el cierre con la versión del nuevo envío. La consulta posterior conservó el mismo caso, la versión de la evaluación y su resultado no conforme. |
 
-La API pasó 46 comprobaciones HTTP en PostgreSQL local. Flutter pasó 33 pruebas, incluida la navegación hasta el caso, la asignación y el cierre con respuestas controladas. La verificación autenticada contra el backend público sigue pendiente. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/39) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/17)
+La API pasó 46 comprobaciones HTTP en PostgreSQL local. Flutter pasó 33 pruebas, incluida la navegación hasta el caso, la asignación y el cierre con respuestas controladas. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/39) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/17)
 
 <h2 id="anexo-f-observaciones-historial" style="break-before: page;">Anexo F. Observaciones y trazabilidad del caso</h2>
 
@@ -69,7 +64,7 @@ Desde la revisión de una ejecución evaluada, el supervisor registra las observ
 | US-13. Registrar una observación y conservar las decisiones | La API local registró una observación, conservó su revisión inicial al corregirla y la vinculó a una nueva decisión. Rechazó corregir una revisión anterior y volver a producir un resultado con la misma observación. |
 | US-14. Consultar el historial del caso | La prueba recorrió 14 eventos en cuatro páginas sin duplicados, con una sola fecha de corte. El historial conservó el resultado no conforme previo, la reevaluación y el cierre de la acción correctiva. Una cuenta de operario recibió HTTP 403. |
 
-Pasaron 15 comprobaciones HTTP sobre PostgreSQL local y 36 pruebas de Flutter. Las pruebas de Flutter verificaron la corrección de una observación, el envío de una reevaluación y la conservación de eventos al cargar otra página. La prueba autenticada contra el entorno público sigue pendiente. [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/19)
+Pasaron 15 comprobaciones HTTP sobre PostgreSQL local y 36 pruebas de Flutter. Las pruebas de Flutter verificaron la corrección de una observación, el envío de una reevaluación y la conservación de eventos al cargar otra página. [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/19)
 
 <h2 id="anexo-g-administracion-usuarios" style="break-before: page;">Anexo G. Administración de usuarios y cupos</h2>
 
@@ -81,7 +76,11 @@ En Flutter, la cuenta administradora abre un panel con cuentas activas, reservas
 | Informar que se agotaron los cupos | Una segunda invitación devolvió HTTP 409. La cantidad de cuentas activas se mantuvo y el panel mostró la restricción. Al cancelar la invitación pendiente, se liberó el cupo. |
 | Mantener el acceso según el rol y el estado | Un supervisor recibió HTTP 403 al abrir administración. Cambiar el rol y la sede revocó la sesión anterior. Suspender liberó un cupo y reactivar volvió a ocuparlo. |
 
-Pasaron 17 comprobaciones HTTP sobre PostgreSQL local, 24 pruebas de integración de identidad y 37 pruebas de Flutter. En la prueba local se registró el reenvío de una invitación sintética. Quedan por comprobar la entrega de correo mediante Resend y el recorrido en el entorno público. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/41) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/21)
+Pasaron 17 comprobaciones HTTP sobre PostgreSQL local, 24 pruebas de integración de identidad y 37 pruebas de Flutter. En la prueba local se registró el reenvío de una invitación sintética. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/41) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/21)
+
+<img src="resources/13-chapter-04/tb2-cupos-reservados.png" alt="Flutter Web muestra cuentas activas, último cupo reservado y cero cupos disponibles" width="190" />
+
+*Administración en Flutter Web con el último cupo reservado durante una prueba con datos sintéticos.*
 
 <h2 id="anexo-h-planificacion-asignaciones" style="break-before: page;">Anexo H. Planificación y asignación de obligaciones</h2>
 
@@ -94,10 +93,30 @@ El administrador entra en **Planes de servicio** desde Flutter. Elige un servici
 | US-03. Activar y enmendar un plan | La API rechazó activar sin definiciones y modificar directamente la versión activa. Registró la fecha de activación y creó una enmienda en borrador enlazada a su predecesora. La segunda generación del mismo rango para ese plan produjo cero obligaciones nuevas. |
 | US-25. Asignar y reasignar una obligación | El tablero descartó operadores de otra sede. La reasignación retiró la obligación del listado anterior y la mostró en la nueva cuenta. La API rechazó una versión desactualizada y bloqueó reasignar después del inicio. Se verificaron dos entradas de historial. |
 
-Pasaron 35 verificaciones HTTP con cuentas sintéticas, 32 pruebas dirigidas del backend y 37 pruebas de Flutter. Desde Flutter Web en Edge se guardó una definición de una enmienda y se reasignó una obligación contra la API local. Al corte, OpenAPI público respondía con 54 rutas y todavía faltaban las consultas de planificación y asignaciones. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/43) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/24)
+Pasaron 35 verificaciones HTTP con cuentas sintéticas, 32 pruebas dirigidas del backend y 37 pruebas de Flutter. Desde Flutter Web en Edge se guardó una definición de una enmienda y se reasignó una obligación contra la API local. [Cambios de la API](https://github.com/OperviaStartup/serviceComplianceAPI/pull/43) · [Cambios de Flutter](https://github.com/OperviaStartup/service-compliance-flutter/pull/24)
+
+<figure style="display:flex;justify-content:center;gap:16px;align-items:flex-start;">
+<img src="resources/13-chapter-04/tb2-plan-activo.png" alt="Plan de servicio activo en Flutter Web" width="176" />
+<img src="resources/13-chapter-04/tb2-reasignacion.png" alt="Formulario de reasignación de una obligación en Flutter Web" width="176" />
+</figure>
+
+*Plan activo y formulario de reasignación en Flutter Web con la API local.*
 
 <h2 id="anexo-i-apk-entrega" style="break-before: page;">Anexo I. APK de entrega y contrato público</h2>
 
 En un emulador Android 15 se instalaron los APK firmados de entrega y se comprobó el arranque hasta la pantalla de acceso. La prueba de instalación detectó que Kotlin v0.3.0 se cerraba al inicializar una dependencia de AndroidX. Para v0.3.1 se desactivó la optimización de código del build de release. Kotlin pasó 216 pruebas unitarias, lint y las compilaciones debug y release. Las versiones destinadas a instalación son [Kotlin v0.3.1](https://github.com/OperviaStartup/service-compliance-kotlin/releases/tag/v0.3.1) y [Flutter v0.8.0](https://github.com/OperviaStartup/service-compliance-flutter/releases/tag/v0.8.0).
 
-El servicio público respondió HTTP 200 en las consultas de salud y OpenAPI. Su documento enumeró 61 operaciones frente a las 68 de la API v0.6.0 ejecutada localmente. Entre las siete diferencias figuran los listados de correctivas, el reporte de cumplimiento, las consultas de planificación y asignaciones y el panel de administración. La prueba autenticada en el servicio público y la validación en un dispositivo físico quedan pendientes. [Contrato publicado](https://service-compliance-api.onrender.com/api-docs)
+<h2 id="anexo-j-alcance-validacion" style="break-before: page;">Anexo J. Alcance de la validación TB2</h2>
+
+<div class="validation-scope">
+
+| Área | Evidencia de la entrega |
+|---|---|
+| Despliegue público | El 3 de diciembre, Render respondió HTTP 200 en salud y OpenAPI y enumeró 61 operaciones. La API v0.6.0 de referencia expuso 68. La diferencia incluye consultas de correctivas, reportes, planificación, asignación y administración. El recorrido autenticado de v0.6.0 se verificó en PostgreSQL local. |
+| Correo, alertas y avisos | La API integra Resend y Kotlin incluye un buzón operativo. Las pruebas locales verifican el flujo de invitación y la lógica de alertas. El envío real de correo queda por verificar en el entorno alojado. El push con Firebase Cloud Messaging descrito en TS-03 corresponde al diseño del backlog. |
+| Dispositivos y usuarios | Los APK de entrega abrieron en un emulador Android 15. Las capturas del Capítulo IV corresponden a dos revisiones tempranas del prototipo y la landing. El registro revisado carece de una ronda documentada de uso de la beta final con las sesiones por segmento del enunciado y de una prueba en un dispositivo físico. |
+| Mapa de impacto | La figura del Capítulo II y su tabla documentan metas, actores, impactos, entregables e historias. La figura se elaboró para el informe a partir de esa matriz. |
+
+</div>
+
+[Contrato público](https://service-compliance-api.onrender.com/api-docs) · [API v0.6.0](https://github.com/OperviaStartup/serviceComplianceAPI/releases/tag/v0.6.0)

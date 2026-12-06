@@ -3,9 +3,9 @@
 <a id="capitulo-iv-product-implementation-validation"></a>
 # Capítulo IV: Product Implementation & Validation
 
-Este capítulo registra los incrementos implementados de Service Compliance. El proyecto integra una REST API en Java 17 y Spring Boot 4.1.1, persistencia mediante PostgreSQL, despliegue en Render, una Landing Page publicada mediante GitHub Pages, artefactos de diseño en Figma y una aplicación Android nativa en Kotlin para el operario. Cada Sprint distingue las capacidades del backend de los recorridos disponibles en la aplicación móvil.
+Este capítulo registra los tres incrementos de Service Compliance. La entrega TB2 integra una API REST con Spring Boot y PostgreSQL, una landing pública en GitHub Pages, una aplicación Android en Kotlin para el operario y una aplicación Flutter para supervisión y administración. El estado del servicio público se documenta en el [Anexo J](15-anexos.md#anexo-j-alcance-validacion).
 
-La API de Sprint 1 cubre el flujo técnico inicial de autenticación/autorización, consulta y registro de obligaciones, ejecución y evidencia. No se atribuyen a ese incremento los futuros módulos completos de Service Planning, Compliance Management, Corrective Actions, Reports, administración empresarial ni sincronización offline. En particular, el registro de una ejecución a través de la API no implica que un supervisor haya determinado su Compliance Result.
+El Sprint 1 estableció el flujo inicial de autenticación, obligaciones, ejecución y evidencia. Los Sprints 2 y 3 incorporaron la supervisión, la evaluación de cumplimiento, las acciones correctivas, los reportes, la planificación y la continuidad offline.
 
 <a id="41-software-configuration-management"></a>
 ## 4.1. Software Configuration Management
@@ -17,7 +17,7 @@ El equipo organiza documentación, diseño e implementación en herramientas dif
 
 | Actividad | Herramienta / producto | Aplicación dentro de Opervia | Referencia |
 |---|---|---|---|
-| Gestión de historias y Sprint | Trello | Backlog, prioridades y tareas | Enlace del tablero del equipo; comprobar acceso público |
+| Gestión de historias y Sprint | Trello | Backlog, prioridades y tareas | [Captura y registro del Product Backlog](11-chapter-02.md#243-product-backlog) |
 | Versionamiento | Git y GitHub | Report, Landing Page y API en repos independientes | https://github.com/OperviaStartup |
 | Diseño UI/UX | Figma | Wireframes, mockups y prototipos | Archivo del equipo «Grupo-3: Service Compliance» |
 | Diagramas de flujos | Lucidchart / Overflow | Wireflows y User Flows | Archivo de diagramas del equipo |
@@ -29,7 +29,7 @@ El equipo organiza documentación, diseño e implementación en herramientas dif
 | Landing Page | HTML5, CSS3, JavaScript | Web informativa responsiva | `service-compliance-landingpage` |
 | Despliegue web | GitHub Pages, GitHub Actions | Publicación del Landing Page | Workflow `pages.yml` |
 
-El `build.gradle` del repositorio incluye Spring Boot `4.1.1`, toolchain Java 17, starters para web, data JPA, security y validation, Flyway y driver PostgreSQL. Los servicios externos de notificación y los mecanismos móviles de captura/sincronización forman parte del diseño posterior y no se presentan como integraciones terminadas.
+El `build.gradle` del backend usa Spring Boot `4.1.1`, Java 17, Spring Security, JPA, Flyway y el controlador de PostgreSQL. Android Kotlin usa Room para conservar el trabajo local y la API procesa los reintentos de sincronización. La implementación incluye correo mediante Resend y una bandeja de avisos en la aplicación del operario.
 
 <img src="resources/13-chapter-04/01-development-environment.png" alt="Entorno de desarrollo del backend" />
 
@@ -38,15 +38,17 @@ El `build.gradle` del repositorio incluye Spring Boot `4.1.1`, toolchain Java 17
 <a id="412-source-code-management"></a>
 ### 4.1.2. Source Code Management
 
-El equipo mantiene repositorios separados para documentación, Landing Page y backend, todos dentro de la organización OperviaStartup. Esta separación distingue la evolución del informe y los artefactos UX/UI de los productos desplegables y permite relacionar cada incremento con sus commits.
+Los repositorios de OperviaStartup separan el informe, la landing, la API y las dos aplicaciones. Los PR relacionan cada cambio con el incremento correspondiente.
 
 | Producto | Repositorio | Estado en esta versión |
 |---|---|---|
 | Project Report | https://github.com/OperviaStartup/service-compliance-project-report | Documentación y recursos de diseño |
 | Landing Page | https://github.com/OperviaStartup/service-compliance-landingpage | Código web y publicación GitHub Pages |
 | REST API | https://github.com/OperviaStartup/serviceComplianceAPI | Código de Spring Boot, migraciones y endpoints |
+| Kotlin | https://github.com/OperviaStartup/service-compliance-kotlin | Ejecución de obligaciones y sincronización del operario |
+| Flutter | https://github.com/OperviaStartup/service-compliance-flutter | Supervisión, reportes, planificación y administración |
 
-El backend documentado trabaja sobre la rama `main`. La práctica observada de uso de `main` y Conventional Commits no permite afirmar, por sí sola, que GitFlow esté implementado completamente. La política propuesta contempla `main` para versiones estables, `develop` para integración, `feature/<tema>` para cambios aislados, `release/<versión>` para preparar versiones y `hotfix/<tema>` para correcciones urgentes.
+Para el cierre de TB2, las ramas de trabajo se integraron mediante PR a `develop`. Los PR de release promovieron a `main` los árboles verificados y las etiquetas identifican los artefactos publicados.
 
 Los mensajes de commit siguen la convención `tipo: descripción`, con tipos tales como `feat`, `fix`, `docs`, `test` y `chore`. Semantic Versioning se reserva para versiones identificables de los productos: `MAJOR.MINOR.PATCH`, sin confundir `0.0.1-SNAPSHOT` del build de Gradle con una release publicada de la API.
 
@@ -80,11 +82,12 @@ El backend utiliza un servicio de Render configurado para ejecutar la aplicació
 
 | Componente | Destino / mecanismo | Estado actual |
 |---|---|---|
-| REST API | Render, servicio Docker | Desplegado por el equipo |
-| Database | PostgreSQL en Render | Desplegada y conectada a la API, según el equipo |
+| REST API | Render, servicio Docker | Endpoint público y contrato identificados en el Anexo J |
+| Database | PostgreSQL | Configurada en el Blueprint y utilizada en las pruebas de integración |
 | Landing Page | GitHub Pages por GitHub Actions | Publicada |
+| APK Kotlin y Flutter | GitHub Releases | Betas firmadas para Android |
 
-Las variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET` y otras credenciales o parámetros sensibles se inyectan mediante la configuración del servicio, sin incluir valores secretos en el repositorio ni en el informe. Las capturas de la configuración deben revisarse antes de publicar el PDF para asegurar que no revelen contraseñas o tokens.
+El servicio recibe las referencias de PostgreSQL y los parámetros de autenticación desde la configuración de Render. La figura 4.6 documenta los nombres de las variables con sus valores ocultos.
 
 <img src="resources/13-chapter-04/05-render-blueprint.png" alt="Configuración de despliegue de servicio en Render" />
 
@@ -103,7 +106,11 @@ URLs de referencia documentadas por el equipo:
 
 Estas direcciones identifican los despliegues actuales del proyecto.
 
-Deployment Diagram (C4). Para la documentación del despliegue real, el modelo debe representar: navegador del visitante, GitHub Pages; cliente de API/Swagger, servicio Java en Render, PostgreSQL. Las aplicaciones Android/Flutter no se mostrarán como contenedores desplegados: podrán aparecer únicamente identificadas como clientes futuros, diferenciados gráficamente. Este diagrama debe ser coherente con Spring Boot, no con un stack anterior de ASP.NET Core o MySQL.
+El siguiente diagrama relaciona los canales de distribución con los entornos de ejecución. GitHub Releases distribuye los APK para su instalación en Android. Las aplicaciones instaladas consumen la API y el navegador accede a la landing y a las interfaces públicas.
+
+<img src="resources/13-chapter-04/tb2-despliegue.svg" alt="Diagrama de despliegue de Opervia con GitHub Pages, Releases, Android, Render y PostgreSQL" />
+
+*Topología de distribución y ejecución documentada en TB2.*
 
 
 <a id="42-landing-page-mobile-application-implementation"></a>
@@ -151,7 +158,7 @@ La participación se presenta respetando los aportes declarados por el equipo. J
 | Diseño UX/UI | Participación de los seis integrantes | Version history de Figma y frames atribuidos |
 | Project Report | Participación de los seis integrantes | Commits/PRs y Registro de Versiones |
 | Sesiones de validación | Ángel Thyago Flores Eusebio y Carlos Franco Blancas Chávez | Grabaciones, participantes, actas y fichas heurísticas |
-| Aplicaciones móviles | Ningún integrante ha implementado aún una app ejecutable | No se atribuyen commits ni evidencias inexistentes |
+| Aplicaciones móviles | Diseño de interfaz en el Sprint 1 | La ejecución móvil se documenta desde el Sprint 2 |
 
 <img src="resources/13-chapter-04/07-sprint-responsibilities.png" alt="Tablero de tareas de Sprint 1" />
 
@@ -270,7 +277,7 @@ La API publica un contrato OpenAPI consultable mediante Swagger UI. La relación
 | `GET` | `/api/v1/executions/{id}/evidence` | Autenticado y autorizado | Consultar evidencia (`200`) |
 | `GET` | `/health` | Público | Comprobación de disponibilidad |
 
-Consideración funcional. El endpoint público `/auth/register` documenta lo que existe en la API actual. No coincide todavía con la decisión comercial más reciente de que el administrador de la empresa prestadora cree o invite usuarios dentro de cupos contratados. El servicio tendrá que evolucionar; esta diferencia se registra como brecha real y no se oculta atribuyendo comportamiento de administrador al endpoint presente.
+El registro de cuentas de este cuadro corresponde al Sprint 1. La entrega TB2 incorpora el flujo de invitación por empresa, sede y rol y el control de cupos descritos en los [anexos C y G](15-anexos.md#anexo-c-etica-y-activacion).
 
 Los códigos `400`, `401`, `403`, `404` y `500` forman parte de la convención de respuesta del servicio.
 
@@ -540,7 +547,7 @@ La vista complementaria detalla el evento `COMPLIANCE_RESULT_RECORDED`, con refe
 <a id="4227-services-documentation-evidence-for-sprint-review"></a>
 #### 4.2.2.7. Services Documentation Evidence for Sprint Review
 
-El alcance de servicios reúne las operaciones que permiten revisar ejecuciones, registrar decisiones, dar seguimiento a correctivas, recuperar el timeline y sincronizar registros pendientes. Swagger se utilizará como cliente de demostración y como interfaz de consulta del contrato OpenAPI.
+El alcance de servicios reúne las operaciones de revisión, decisión, seguimiento correctivo, historial y sincronización. Swagger UI permite consultar el contrato OpenAPI y probar las operaciones autorizadas.
 
 | Historia | Método HTTP | Sintaxis de llamada | Alcance autorizado | Parámetros y contenido relevante | Resultado esperado principal |
 |---|---|---|---|---|---|
@@ -583,11 +590,11 @@ Durante el Sprint se actualizaron los servicios de revisión, decisiones de cump
 
 #### 4.2.3.1. Sprint Planning 3
 
-El incremento integra el registro offline del operario con el seguimiento posterior al envío. Se revisaron la continuidad de la ejecución, la consulta de avisos y correctivas, y el acceso del supervisor a la evidencia. El corte de integración es el 3 de diciembre de 2026. El repositorio permite reconstruir cambios y validaciones. Las horas de planificación, la capacidad del equipo y la velocidad histórica quedan pendientes de respaldo documental.
+El incremento integra el registro offline del operario con el seguimiento posterior al envío. El corte de integración del 3 de diciembre de 2026 priorizó la continuidad de la ejecución, la consulta de avisos y correctivas y el acceso del supervisor a la evidencia. El backlog, los PR y los resultados de prueba documentan el alcance entregado.
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
 
-La tabla registra responsabilidades observables en las ramas y PR. La asignación formal de roles del Sprint requiere la matriz LACX acordada por el equipo.
+La tabla atribuye las responsabilidades técnicas de la entrega a partir de las ramas y PR.
 
 | Aspecto | Responsabilidades verificables | Colaboración visible |
 |---|---|---|
@@ -604,7 +611,7 @@ La tabla registra responsabilidades observables en las ramas y PR. La asignació
 | BE-US-23 | Consultar avisos del operario y registrar su lectura | La bandeja lista únicamente registros del destinatario y conserva su estado. | [API #29](https://github.com/OperviaStartup/serviceComplianceAPI/pull/29), [Kotlin #6](https://github.com/OperviaStartup/service-compliance-kotlin/pull/6) |
 | BE-US-21 | Consultar y atender acciones correctivas asignadas | Consultar correctivas aunque todavía carezcan de aviso. Registrar la atención y asociar fotografías. | [API #34](https://github.com/OperviaStartup/serviceComplianceAPI/pull/34), [Kotlin #6](https://github.com/OperviaStartup/service-compliance-kotlin/pull/6) |
 | BE-US-09 / BE-US-10 | Abrir evidencia desde la tarjeta de supervisión | Mostrar sede, estado y vencimiento. Abrir revisión cuando el envío esté confirmado. | [Flutter #10](https://github.com/OperviaStartup/service-compliance-flutter/pull/10) |
-| Despliegue | Configurar la infraestructura de la API | Blueprint versionado, migraciones de esquema y comprobación pública de salud y OpenAPI. | [API #32](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32). La comprobación pública todavía depende del entorno alojado. |
+| Despliegue | Configurar la infraestructura de la API | Blueprint versionado, migraciones de esquema y comprobación pública de salud y OpenAPI. | [API #32](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) y [Anexo J](15-anexos.md#anexo-j-alcance-validacion). |
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
@@ -625,7 +632,7 @@ La tabla registra responsabilidades observables en las ramas y PR. La asignació
 - **API.** El PR #34 aprobó 22 checks publicados en GitHub, incluidos los flujos con PostgreSQL. Los tests de la nueva consulta cubren visibilidad, paginación y restricciones de alcance.
 - **API, release v0.2.0.** El JAR aplicó 29 migraciones sobre PostgreSQL vacío y pasó 33 comprobaciones HTTP con cuentas sintéticas. La prueba cubrió autenticación, ejecución, historial, revisión y atención correctiva con evidencia. El [workflow de `main`](https://github.com/OperviaStartup/serviceComplianceAPI/actions/runs/47117728087) aprobó al reintentar el job que recibió HTTP 429 de Maven Central antes de iniciar sus tests.
 - **Kotlin offline.** La revisión de `a32eced` compiló el APK y ejecutó 177 pruebas unitarias. El emulador se usó con la API `1847a6c` y PostgreSQL aislado para verificar conservación, recuperación y sincronización.
-- **Kotlin, integración.** El commit `e09f297` pasó 216 pruebas unitarias y lint. Se compiló el APK de depuración y el APK de instrumentación. La prueba instrumentada del flujo completo de correctivas sigue pendiente.
+- **Kotlin, integración.** La suite de Kotlin pasó 216 pruebas unitarias y lint. Se generaron los APK de depuración e instrumentación en el corte `e09f297`. La evidencia HTTP del ciclo de correctivas está en el [Anexo E](15-anexos.md#anexo-e-acciones-correctivas) y el arranque de la beta final en el [Anexo I](15-anexos.md#anexo-i-apk-entrega).
 - **Flutter.** `flutter analyze` terminó sin hallazgos y pasaron 31 pruebas locales en `6333254`. Los tests verifican la tarjeta, el estado pendiente de envío y el acceso a la revisión cuando corresponde.
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
@@ -663,13 +670,13 @@ El recorrido de supervisión se comprobó en Flutter v0.2.0 con la API v0.2.0 lo
 | `POST /api/v1/corrective-actions/{id}/attention-submissions` | Registrar la atención y sus fotografías. | Multipart, versión esperada e idempotencia. |
 | `GET /api/v1/operational-obligations` | Listar obligaciones para supervisión. | Incluye `reviewReady` para habilitar revisión de ejecuciones enviadas. |
 
-Los contratos pueden revisarse en el [código de la API](https://github.com/OperviaStartup/serviceComplianceAPI) y en su documentación OpenAPI local. El [OpenAPI del despliegue](https://service-compliance-api.onrender.com/api-docs) respondió HTTP 200 con 54 rutas. El documento público incluye autenticación y sincronización, pero carece del listado `GET /api/v1/corrective-actions` incorporado en el PR #34.
+La [API v0.6.0](https://github.com/OperviaStartup/serviceComplianceAPI/releases/tag/v0.6.0) incluye las operaciones verificadas de los anexos C a H. El [Anexo J](15-anexos.md#anexo-j-alcance-validacion) presenta la comparación con el contrato alojado.
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-La [landing](https://operviastartup.github.io/service-compliance-landingpage/) respondió HTTP 200. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define Docker, PostgreSQL y health check. El [control público de salud](https://service-compliance-api.onrender.com/health) respondió HTTP 200 con estado `UP`. La documentación se sirve en `/api-docs`. La ruta por defecto `/v3/api-docs` respondió HTTP 401. Al corte, la diferencia entre las 54 rutas públicas y las 55 del JAR local seguía impidiendo confirmar que la release v0.2.0 estuviera activa.
+La [landing](https://operviastartup.github.io/service-compliance-landingpage/) respondió HTTP 200 en el corte técnico. El [Blueprint de Render](https://github.com/OperviaStartup/serviceComplianceAPI/pull/32) define el servicio Docker, PostgreSQL y el control de salud. La API publica su documentación en `/api-docs`. La comparación de contratos se registra en el [Anexo J](15-anexos.md#anexo-j-alcance-validacion).
 
-Los APK de [Kotlin](https://github.com/OperviaStartup/service-compliance-kotlin/releases/tag/v0.2.0) y [Flutter](https://github.com/OperviaStartup/service-compliance-flutter/releases/tag/v0.2.0) se distribuyen para pruebas mediante GitHub Releases. Ambos abrieron el inicio de sesión en una instalación limpia en Android. Las pruebas autenticadas usaron PostgreSQL y la API locales. La validación en iOS y las sesiones con usuarios quedan pendientes.
+GitHub Releases distribuye los APK de entrega [Kotlin v0.3.1](https://github.com/OperviaStartup/service-compliance-kotlin/releases/tag/v0.3.1) y [Flutter v0.8.0](https://github.com/OperviaStartup/service-compliance-flutter/releases/tag/v0.8.0). Ambos abrieron su pantalla de acceso en el emulador Android 15. Las pruebas autenticadas se ejecutaron con la API y PostgreSQL locales.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
@@ -695,12 +702,22 @@ Las sesiones de validación se orientan a comprobar si el usuario comprende el c
 | Supervisor | Consultar caso y reporte | Reconstruye secuencia, filtros y estado de evaluación | ¿Qué responderías ante una observación del cliente? |
 | Visitante comprador | Comprender Landing Page | Identifica propósito, destinatarios y acceso al prototipo | ¿Qué ofrece el producto y cómo abrirías el prototipo desde esta página? |
 
-La evaluación debe observar un happy path y al menos una alternativa significativa por meta, registrar cuándo el participante necesita ayuda y recoger hallazgos negativos además de comentarios favorables. No se atribuye comprensión exitosa únicamente porque el participante exprese interés en la idea.
+La pauta de entrevista cubre un recorrido principal y una alternativa relevante por meta. El observador registra las acciones, los puntos en que el participante pide ayuda y sus comentarios.
 
 <a id="432-registro-de-entrevistas"></a>
 ### 4.3.2. Registro de entrevistas
 
-El registro de validación organiza las tareas de los participantes, las observaciones de uso y los hallazgos vinculados a cada recorrido evaluado. Al corte siguen pendientes de documentación los registros y videos de las sesiones de validación. Las entrevistas de descubrimiento permanecen en el Capítulo II y la prueba técnica del emulador en el Sprint 3.
+El historial del informe conserva dos sesiones tempranas con evidencia visual. La revisión de la landing con Andy, supervisor de limpieza, contextualizó la necesidad de relacionar una obligación con las novedades y fotografías del servicio. La revisión del prototipo con José, operario, examinó el acceso y la claridad de las obligaciones asignadas. El registro original vincula esos recorridos con la dispersión de información en los canales de trabajo.
+
+<img src="resources/13-chapter-04/42-validationInterviewAndy.png" alt="Sesión temprana con un supervisor mientras se presenta la landing de Opervia" width="440" />
+
+*Sesión temprana de revisión de la landing con un supervisor.*
+
+<img src="resources/13-chapter-04/43-validationInterviewJose.png" alt="Sesión temprana de revisión del flujo de acceso Android en Figma" width="440" />
+
+*Sesión temprana de revisión del prototipo de acceso del operario.*
+
+Las capturas corresponden a la landing y al prototipo de etapas anteriores. El [registro histórico](https://github.com/OperviaStartup/service-compliance-project-report/commit/ca98de9) documenta su procedencia. Las entrevistas de descubrimiento se presentan en el Capítulo II. El alcance de la validación de la beta final se detalla en el [Anexo J](15-anexos.md#anexo-j-alcance-validacion).
 
 <a id="433-evaluaciones-segun-heuristicas"></a>
 ### 4.3.3. Evaluaciones según heurísticas
@@ -719,4 +736,4 @@ La evaluación toma como objeto pantallas y recorridos específicos del prototip
 | Visibilidad del estado | Se dispone de variantes de envío online y registro local offline del operario | Riesgo de confundir «actividad completada» con dato sincronizado y conforme | Diferenciar guardado local, envío confirmado y Compliance Result |
 | Diseño inclusivo | Las capturas disponibles no muestran escala de texto ni foco accesible | Dificultades de lectura o interacción | Evaluar en dispositivo el contraste, lector de pantalla y tamaño dinámico |
 
-Estas observaciones proceden de una auditoría de diseño, no de puntuaciones atribuidas a personas entrevistadas. La evaluación heurística formal requiere registrar tarea, heurística, gravedad, recomendación, evaluador y evidencia; las puntuaciones solo deben consignarse cuando exista una revisión aplicada en el formato oficial.
+La tabla presenta una revisión experta de los mockups. Para el producto ejecutado, las pruebas del Sprint 3 documentan por separado la navegación, los estados y el comportamiento de la aplicación.
