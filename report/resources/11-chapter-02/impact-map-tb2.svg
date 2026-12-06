@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1046 546" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Mapa de impacto de Opervia</title>
+  <desc id="desc">Seis relaciones entre las tres metas SMART de ocho semanas, los actores, el impacto buscado y las historias de usuario.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#54789d"/></marker></defs>
+  <rect width="1046" height="546" rx="14" fill="#f4f8fc"/>
+  <rect x="20" y="16" width="220" height="42" rx="10" fill="#102b4d" stroke="#102b4d"/>
+  <text x="32" y="43" fill="#ffffff" font-size="18" font-weight="700"><tspan x="32" dy="0">Meta del piloto</tspan></text>
+  <rect x="254" y="16" width="147" height="42" rx="10" fill="#102b4d" stroke="#102b4d"/>
+  <text x="266" y="43" fill="#ffffff" font-size="18" font-weight="700"><tspan x="266" dy="0">Actor</tspan></text>
+  <rect x="415" y="16" width="237" height="42" rx="10" fill="#102b4d" stroke="#102b4d"/>
+  <text x="427" y="43" fill="#ffffff" font-size="18" font-weight="700"><tspan x="427" dy="0">Impacto</tspan></text>
+  <rect x="666" y="16" width="360" height="42" rx="10" fill="#102b4d" stroke="#102b4d"/>
+  <text x="678" y="43" fill="#ffffff" font-size="18" font-weight="700"><tspan x="678" dy="0">Entrega e historias</tspan></text>
+  <rect x="20" y="70" width="220" height="68" rx="10" fill="#e0edf9" stroke="#d2e0ee"/>
+  <text x="32" y="92" fill="#183454" font-size="16" font-weight="700"><tspan x="32" dy="0">BG-01 · 30% menos</tspan><tspan x="32" dy="22">tiempo de reconstrucción</tspan></text>
+  <path d="M242 104H252" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="254" y="70" width="147" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="266" y="92" fill="#183454" font-size="16" font-weight="400"><tspan x="266" dy="0">Supervisor</tspan></text>
+  <path d="M403 104H413" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="415" y="70" width="237" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="427" y="92" fill="#183454" font-size="16" font-weight="400"><tspan x="427" dy="0">Consulta un registro</tspan><tspan x="427" dy="22">común del caso</tspan></text>
+  <path d="M654 104H664" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="666" y="70" width="360" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="678" y="92" fill="#183454" font-size="16" font-weight="400"><tspan x="678" dy="0">Estado, revisión e historial</tspan><tspan x="678" dy="22">US-09 · US-10 · US-14</tspan></text>
+  <rect x="20" y="148" width="220" height="68" rx="10" fill="#e0edf9" stroke="#d2e0ee"/>
+  <text x="32" y="170" fill="#183454" font-size="16" font-weight="700"><tspan x="32" dy="0">BG-01 · 30% menos</tspan><tspan x="32" dy="22">tiempo de reconstrucción</tspan></text>
+  <path d="M242 182H252" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="254" y="148" width="147" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="266" y="170" fill="#183454" font-size="16" font-weight="400"><tspan x="266" dy="0">Operario</tspan></text>
+  <path d="M403 182H413" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="415" y="148" width="237" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="427" y="170" fill="#183454" font-size="16" font-weight="400"><tspan x="427" dy="0">Registra el resultado sobre</tspan><tspan x="427" dy="22">la obligación asignada</tspan></text>
+  <path d="M654 182H664" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="666" y="148" width="360" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="678" y="170" fill="#183454" font-size="16" font-weight="400"><tspan x="678" dy="0">Ejecución, evidencia e impedimentos</tspan><tspan x="678" dy="22">US-04 · US-05 · US-06 · US-07</tspan></text>
+  <rect x="20" y="226" width="220" height="68" rx="10" fill="#e0edf9" stroke="#d2e0ee"/>
+  <text x="32" y="248" fill="#183454" font-size="16" font-weight="700"><tspan x="32" dy="0">BG-02 · 90% de</tspan><tspan x="32" dy="22">registros completos</tspan><tspan x="32" dy="22">o con excepción</tspan></text>
+  <path d="M242 260H252" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="254" y="226" width="147" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="266" y="248" fill="#183454" font-size="16" font-weight="400"><tspan x="266" dy="0">Operario</tspan></text>
+  <path d="M403 260H413" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="415" y="226" width="237" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="427" y="248" fill="#183454" font-size="16" font-weight="400"><tspan x="427" dy="0">Conserva la ejecución</tspan><tspan x="427" dy="22">sin conexión</tspan></text>
+  <path d="M654 260H664" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="666" y="226" width="360" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="678" y="248" fill="#183454" font-size="16" font-weight="400"><tspan x="678" dy="0">Evidencia y sincronización</tspan><tspan x="678" dy="22">US-06 · US-08 · TS-02</tspan></text>
+  <rect x="20" y="304" width="220" height="68" rx="10" fill="#e0edf9" stroke="#d2e0ee"/>
+  <text x="32" y="326" fill="#183454" font-size="16" font-weight="700"><tspan x="32" dy="0">BG-02 · 90% de</tspan><tspan x="32" dy="22">registros completos</tspan><tspan x="32" dy="22">o con excepción</tspan></text>
+  <path d="M242 338H252" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="254" y="304" width="147" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="266" y="326" fill="#183454" font-size="16" font-weight="400"><tspan x="266" dy="0">Administrador</tspan></text>
+  <path d="M403 338H413" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="415" y="304" width="237" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="427" y="326" fill="#183454" font-size="16" font-weight="400"><tspan x="427" dy="0">Define la evidencia</tspan><tspan x="427" dy="22">de cada actividad</tspan></text>
+  <path d="M654 338H664" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="666" y="304" width="360" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="678" y="326" fill="#183454" font-size="16" font-weight="400"><tspan x="678" dy="0">Planes y definiciones</tspan><tspan x="678" dy="22">US-01 · US-02 · US-03</tspan></text>
+  <rect x="20" y="382" width="220" height="68" rx="10" fill="#e0edf9" stroke="#d2e0ee"/>
+  <text x="32" y="404" fill="#183454" font-size="16" font-weight="700"><tspan x="32" dy="0">BG-02 · 90% de</tspan><tspan x="32" dy="22">registros completos</tspan><tspan x="32" dy="22">o con excepción</tspan></text>
+  <path d="M242 416H252" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="254" y="382" width="147" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="266" y="404" fill="#183454" font-size="16" font-weight="400"><tspan x="266" dy="0">Supervisor</tspan></text>
+  <path d="M403 416H413" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="415" y="382" width="237" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="427" y="404" fill="#183454" font-size="16" font-weight="400"><tspan x="427" dy="0">Distingue la evaluación</tspan><tspan x="427" dy="22">y conserva sus cambios</tspan></text>
+  <path d="M654 416H664" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="666" y="382" width="360" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="678" y="404" fill="#183454" font-size="16" font-weight="400"><tspan x="678" dy="0">Cumplimiento y acciones correctivas</tspan><tspan x="678" dy="22">US-11 · US-12 · US-13 · US-14</tspan></text>
+  <rect x="20" y="460" width="220" height="68" rx="10" fill="#e0edf9" stroke="#d2e0ee"/>
+  <text x="32" y="482" fill="#183454" font-size="16" font-weight="700"><tspan x="32" dy="0">BG-03 · 25% menos</tspan><tspan x="32" dy="22">tiempo de consolidación</tspan></text>
+  <path d="M242 494H252" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="254" y="460" width="147" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="266" y="482" fill="#183454" font-size="16" font-weight="400"><tspan x="266" dy="0">Supervisor</tspan></text>
+  <path d="M403 494H413" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="415" y="460" width="237" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="427" y="482" fill="#183454" font-size="16" font-weight="400"><tspan x="427" dy="0">Consulta indicadores</tspan><tspan x="427" dy="22">del mismo registro</tspan></text>
+  <path d="M654 494H664" fill="none" stroke="#54789d" marker-end="url(#arrow)"/>
+  <rect x="666" y="460" width="360" height="68" rx="10" fill="#ffffff" stroke="#d2e0ee"/>
+  <text x="678" y="482" fill="#183454" font-size="16" font-weight="400"><tspan x="678" dy="0">Reportes y alertas</tspan><tspan x="678" dy="22">US-15 · US-16</tspan></text>
+</svg>

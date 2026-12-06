@@ -7,7 +7,7 @@ Este capítulo presenta la propuesta de interacción de Service Compliance para 
 
 El diseño responde a una distinción que atraviesa el Chapter II: registrar una Execution no equivale a determinar su Compliance Result. Del mismo modo, una Exception no constituye automáticamente un Non-compliance, y una Corrective Action registrada como atendida por el operario requiere verificación antes de cerrarse. Estas diferencias determinan etiquetas, permisos, navegación y secuencias de interacción.
 
-La propuesta visual y funcional se documenta separando los artefactos disponibles de aquellos cuya elaboración o revisión sigue pendiente. Los mockups exportados de Figma representan decisiones de interfaz; no constituyen evidencia de aplicaciones móviles implementadas.
+Los mockups de este capítulo documentan las decisiones de interacción. El [Capítulo IV](13-chapter-04.md) presenta la ejecución de las aplicaciones y las pruebas del producto.
 
 <a id="31-product-design"></a>
 ## 3.1. Product Design
@@ -46,11 +46,11 @@ El administrador no constituye un tercer segmento entrevistado. Sus operaciones 
 
 No se utilizará el mismo color o etiqueta para confundir dimensiones distintas. Por ejemplo, «Enviada» corresponde al registro de ejecución; «Pendiente de evaluación» corresponde a la revisión; «Cumple» es un resultado de cumplimiento; «Pendiente de sincronización» indica un estado técnico local.
 
-**Espaciado y componentes.** Se establece como criterio una escala de espaciado regular basada en múltiplos de 4 y 8 unidades, tarjetas con separación visible entre obligaciones, acciones táctiles de tamaño suficiente y agrupación de información relacionada. Las cifras de espaciado deberán consolidarse como tokens en Figma antes de considerarse un Design System implementado. Los estados vacíos, errores de validación y confirmaciones forman parte de los componentes reutilizables; no se diseñan como páginas autónomas cuando basta una variante del mismo componente.
+**Espaciado y componentes.** La guía adopta una escala de 4 y 8 unidades, tarjetas con separación visible, controles táctiles y agrupación de información relacionada. Los avisos, estados vacíos y confirmaciones se presentan como variantes de componentes reutilizables.
 
 **Voz y tono.** Se adopta comunicación seria, respetuosa y directa. Los mensajes explican qué ocurrió, si la información quedó guardada y qué acción corresponde. Se evitan acusaciones al operario y mensajes que confundan el registro de una actividad con su aprobación. Son preferibles «Ejecución enviada para revisión» y «Acción correctiva pendiente de verificación» a «Servicio certificado» o «Incumplimiento resuelto» antes de la decisión correspondiente.
 
-**Accesibilidad e internacionalización.** El modelo de interfaz contempla `en_US` como idioma predeterminado y `es_419` como alternativa, según la configuración definida. Los componentes deben preservar contenido legible al aumentar el tamaño del texto, incorporar etiquetas accesibles para iconos y ofrecer foco/orden de lectura adecuados. Una combinación de colores visualmente uniforme no acredita por sí sola accesibilidad. Estas son decisiones de diseño; la implementación y las pruebas en dispositivos móviles permanecen pendientes.
+**Accesibilidad e internacionalización.** El diseño prioriza etiquetas comprensibles, orden de lectura y legibilidad con texto ampliado. Los criterios de idioma y accesibilidad guían el diseño de los componentes. El alcance de la validación en dispositivos se indica en el [Anexo J](15-anexos.md#anexo-j-alcance-validacion).
 
 <a id="3112-web-style-guidelines"></a>
 #### 3.1.1.2. Web Style Guidelines
@@ -244,7 +244,7 @@ Antes de iniciar la ejecución, el operario puede revisar zona, ventana, instruc
 
 ##### Operario: captura y revisión de evidencia (US-06)
 
-El flujo incluye solicitud de permisos, cámara, revisión de la fotografía y validación de evidencia faltante antes del envío. El usuario puede cancelar o repetir una captura sin registrar un archivo vacío. El diseño incluye indicadores como «Nitidez: 98 % óptima», «Protocolo verificado» y etiquetas de auditoría que no tienen una tecnología ni regla verificadas en el alcance actual; deben eliminarse o identificarse claramente como datos meramente ilustrativos hasta contar con implementación y fundamento. La fotografía de ejemplo también debe corresponder a una actividad de limpieza realista, no a contenido ajeno a la obligación.
+El flujo contempla permisos, apertura de cámara, revisión y repetición de la fotografía. Las pantallas históricas incluyen ejemplos visuales de nitidez y protocolo. La prueba de ejecución comprueba captura, conservación y envío de la fotografía según el requisito configurado.
 
 
 ##### Operario: reportar impedimento o Exception (US-07)
@@ -284,14 +284,14 @@ Las exportaciones `Supervisor 17.png` y `Supervisor 18.png` muestran registrar a
 Las alertas se destinan a vencimientos, solicitudes de revisión y cambios importantes. El reporte filtra por periodo, sede y servicio. Su gráfica de muestra contiene inconsistencias entre las cantidades de la leyenda, las barras y los totales; deben corregirse con datos ilustrativos y matemáticamente coherentes, sin presentarlos como métricas reales de Opervia. Las preferencias avanzadas de alertas son un diseño adicional y no una función confirmada del alcance inicial.
 
 
-##### Cobertura y límites de los mockups exportados
+##### Cobertura del diseño y de la aplicación
 
-El nuevo lote completa visualmente la consulta, ejecución, evidencia, Exception, sincronización, historial y notificaciones del operario. Sin embargo, no aporta pantallas aprobadas para creación/activación de Service Plans, definición de Obligation Definitions, asignación de operario ni administración de usuarios y cupos. Tampoco incluye un Landing Page rediseñado. Esas funciones figuran en la especificación funcional o el alcance propuesto, pero sus mockups siguen pendientes. Un total de 57 imágenes no equivale a 57 pantallas finales ni a un prototipo interactivo comprobado: varias son estados o variantes de una misma vista.
+Los 57 archivos de diseño incluyen variantes de una misma vista y cubren consulta, ejecución, evidencia, impedimentos, sincronización, historial y avisos del operario. Las pantallas ejecutadas en Flutter para administración de cuentas, planes, reglas de evidencia y asignación se documentan en los [anexos G y H](15-anexos.md#anexo-g-administracion-usuarios). La versión publicada de la [landing](https://operviastartup.github.io/service-compliance-landingpage/) presenta el producto y enlaza el prototipo.
 
 <a id="3144-mobile-applications-user-flow-diagrams"></a>
 #### 3.1.4.4. Mobile Applications User Flow Diagrams
 
-Los User Flow Diagrams incorporan los mockups reales y representan decisiones, happy paths y unhappy paths. Deben construirse con el mismo conjunto WG-01…WG-07 documentado en Wireflows, evitando que una pantalla nueva introduzca capacidades sin User Story. El siguiente cuadro fija las bifurcaciones esenciales.
+Los flujos relacionan los mockups con los objetivos WG-01 a WG-07. La tabla reúne el recorrido principal, sus alternativas y las reglas de dominio que determinan cada desenlace.
 
 | User Goal | Happy Path | Unhappy/alternative paths | Regla decisiva |
 |---|---|---|---|

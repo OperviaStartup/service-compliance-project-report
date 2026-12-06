@@ -27,7 +27,7 @@ El análisis busca identificar qué necesidades ya son atendidas por productos e
 | Precios y costos | Modelo de suscripción B2B: plan base de S/300 mensuales aprobado como propuesta comercial y modalidad Custom para alcances superiores. Los límites por cupos y condiciones comerciales deben definirse expresamente en el contrato. | La página pública orienta la contratación a contacto comercial y demostración; no se utiliza una tarifa pública estándar en este análisis. | Publica Starter de **US$250/mes** para 2 inspectores, Standard de **US$500/mes** para 10 inspectores y plan Custom; también ofrece un módulo adicional de Service Validation. | La contratación pública revisada se orienta a consulta/demostración y alcance del servicio; no se utiliza una tarifa estándar en este análisis. |
 | Canales de distribución | Aplicaciones móviles, Landing Page y pilotos directos con empresas prestadoras. | Plataforma web y uso móvil/QR por equipos de terreno; contacto comercial. | Apps iOS/Android, web, prueba gratuita y demostraciones. | Plataforma web, ServiceChannel Mobile y Provider App; venta empresarial y demos. |
 | Fortalezas | Especialización en trazabilidad de cumplimiento y preservación de la relación entre Service Plan, obligación, ejecución, evidencia y Compliance Result. Alcance pequeño y orientado a un flujo concreto. | Cercanía regional, propuesta en español y fuerte relación con servicios tercerizados, trazabilidad y control de prestadores. | Especialización reconocible en limpieza, inspecciones, offline, evidencia, tickets y acciones correctivas. | Madurez funcional, red de proveedores, operación multi-sede y documentación de trabajo en campo. |
-| Debilidades | Producto sin clientes, precio, product-market fit ni reglas definitivas de evidencia. La ventaja competitiva todavía debe demostrarse frente a soluciones que ya cubren ejecución e inspección. | Su alcance cubre varios servicios y no evidencia en la información pública revisada una especialización explícita en traducir condiciones/planes de servicio a un historial de Compliance Result. | Su centro de gravedad es inspección y control de calidad; no necesariamente el ciclo completo desde condiciones del servicio y planificación hasta evaluación contractual. | Amplia cobertura y complejidad empresarial que puede exceder las necesidades de una prestadora de limpieza que busca un flujo de cumplimiento más acotado. |
+| Debilidades | El precio de S/300 al mes es una propuesta comercial. La adopción, la disposición a pagar y las reglas de evidencia por contrato requieren validación de campo. | Su alcance cubre varios servicios. La información pública revisada no identifica una especialización en traducir planes de servicio a un historial de cumplimiento. | Se concentra en inspección y control de calidad, con menor énfasis en el ciclo contractual completo. | Su amplitud puede exceder el alcance de una prestadora de limpieza que busca un flujo de cumplimiento acotado. |
 | Oportunidades | Especialización vertical, adaptación al contexto peruano, configuración de evidencia por obligación, menor fricción operativa y reporting explicable al cliente. | Expansión regional y digitalización de servicios no operacionales. | Mayor demanda de evidencia, auditoría y transparencia de calidad. | Digitalización de Facility Management, optimización de proveedores y operaciones multi-sede. |
 | Amenazas | Competidores maduros ya ofrecen fotos, GPS, QR, offline, tickets y reportes; WhatsApp/Excel pueden seguir siendo “suficientes”; la evidencia válida puede variar por contrato; el buyer puede no ser quien inicialmente se supone. | Competidores globales y verticales especializados. | Plataformas de Facility Management más amplias y soluciones regionales en español. | Soluciones verticales más simples y económicas; costo y complejidad de adopción. |
 
@@ -825,7 +825,13 @@ Se plantean tres Business Goals medibles para un eventual piloto, sin presentarl
 - **BG-02.** Durante el mismo piloto, lograr que al menos **90 %** de las ejecuciones que tengan Evidence Requirement finalicen con registro completo o Exception explícita antes de cerrar el periodo correspondiente.
 - **BG-03.** Al finalizar el piloto de 8 semanas, reducir al menos **25 %** el tiempo promedio dedicado a consolidar el reporte semanal de cumplimiento frente a la línea base registrada en la primera semana. La preservación del resultado original y del historial correctivo se establece como regla de dominio y no como meta comercial.
 
-La relación entre los Business Goals, los cambios de comportamiento y los entregables se expresa en el siguiente mapa tabular. Las User Stories se presentan con su intención funcional y no únicamente con códigos. El Impact Map visual solicitado por el enunciado no se acredita con esta representación tabular: la captura del artefacto elaborado en UXPressia debe incorporarse cuando exista evidencia.
+El mapa vincula las metas del piloto con los actores, el comportamiento buscado y las capacidades del producto. La figura sintetiza las relaciones y la tabla conserva el detalle de las historias.
+
+<img src="resources/11-chapter-02/impact-map-tb2.svg" alt="Mapa de impacto de Opervia desde las metas del piloto hasta los entregables e historias de usuario" />
+
+*Mapa de impacto elaborado para el informe a partir de las metas e historias de Opervia.*
+
+<div class="impact-details">
 
 | Goal | Actor / Persona | Impact buscado | Deliverables | User Stories |
 |---|---|---|---|---|
@@ -836,13 +842,16 @@ La relación entre los Business Goals, los cambios de comportamiento y los entre
 | BG-02 | Supervisor | Distingue Compliance Result y conserva la respuesta posterior. | Compliance Evaluation, Corrective Action, historial. | **US-11:** Como supervisor, deseo registrar una decisión de cumplimiento. **US-12:** Como supervisor, deseo gestionar una acción correctiva. **US-13:** Como supervisor, deseo registrar observaciones del cliente. **US-14:** Como supervisor, deseo consultar el historial sin borrar decisiones previas. |
 | BG-03 | Supervisor | Reduce la consolidación manual de reportes a partir de registros estructurados. | Reporting & Insights. | **US-15:** Como supervisor, deseo generar reportes por periodo y servicio. **US-16:** Como supervisor, deseo recibir avisos relevantes para anticipar trabajo pendiente. |
 
+</div>
+
+<a id="243-product-backlog"></a>
 ### 2.4.3. Product Backlog
 
 ![Vista del tablero del Product Backlog](resources/11-chapter-02/BacklogTrello.png)
 
-*Tablero del equipo:* https://trello.com/invite/b/6aac04da3175e8ef74c2b934/ATTI9a99c2adb3c18edd32f308698b0a396930149107/services-complinces
+*La captura corresponde al tablero de trabajo del equipo en Trello.*
 
-El Product Backlog se presenta con **prioridad lógica y dependencias**, no como evidencia de que todas las historias del mismo Sprint hayan sido implementadas. La secuencia del producto parte del Service Plan, genera instancias ejecutables, registra ejecuciones y luego permite evaluarlas. `US-17` es una capacidad habilitadora del Sprint 1 pero no encabeza la priorización por valor. `SP-01` es investigación no ejecutada; no se contabiliza como entrega de ese Sprint. La división en Sprints posteriores es planificación revisable.
+El Product Backlog ordena las historias por valor y dependencias. La secuencia parte del plan de servicio, genera obligaciones, registra su ejecución y permite evaluarlas. La autenticación habilita los recorridos protegidos. La evidencia de implementación de cada incremento se presenta en el [Capítulo IV](13-chapter-04.md).
 
 | Orden | ID | Capacidad | SP | Sprint objetivo |
 |---:|---|---|---:|---:|

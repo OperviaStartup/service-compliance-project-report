@@ -23,3 +23,4 @@
 | 2.6 | 03/12/2026 | Equipo Opervia | Panel de usuarios, roles, sedes, invitaciones y cupos de la empresa prestadora. |
 | 2.7 | 03/12/2026 | Equipo Opervia | Planificación, definiciones de evidencia, activación, enmiendas y asignación de obligaciones. |
 | 2.8 | 03/12/2026 | Equipo Opervia | Verificación del arranque de los APK de entrega y comparación del contrato público con la API de referencia. |
+| 2.9 | 06/12/2026 | Equipo Opervia | Revisión editorial de TB2, recuperación de evidencia de sesiones tempranas y actualización de diagramas y capturas. |
